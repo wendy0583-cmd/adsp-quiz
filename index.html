@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADsP 기출문제 학습앱</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <-m 홈 화면 -->
+  <div id="screen-home" class="screen active">
+    <div class="home-header">
+      <div class="logo">📊</div>
+      <h1>ADsP 기출문제</h1>
+      <p class="subtitle">데이터 분석 준전문가 시험 대비</p>
+    </div>
+    <div class="stats-bar" id="home-stats"></div>
+    <div class="home-menu">
+      <button class="menu-btn primary" onclick="showScreen('screen-select')">
+        <span class="btn-icon">📝</span>
+        <span class="btn-text">문제 풀기</span>
+        <span class="btn-sub">회차/과목별 선택</span>
+      </button>
+      <button class="menu-btn" onclick="startRandom()">
+        <span class="btn-icon">🎲</span>
+        <span class="btn-text">랜덤 풀기</span>
+        <span class="btn-sub">전체 문제 랜덤</span>
+      </button>
+      <button class="menu-btn" onclick="showScreen('screen-wrong')">
+        <span class="btn-icon">❌</span>
+        <span class="btn-text">오답 노트</span>
+        <span class="btn-sub">틀린 문제 복습</span>
+      </button>
+      <button class="menu-btn" onclick="showScreen('screen-stats')">
+        <span class="btn-icon">📈</span>
+        <span class="btn-text">학습 통계</span>
+        <span class="btn-sub">진도 및 정답률</span>
+      </button>
+    </div>
+  </div>
+
+  <-m 문제 선택 화면 -->
+  <div id="screen-select" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="showScreen('screen-home')">← 뒤로</button>
+      <h2>문제 선택</h2>
+    </div>
+    <div class="select-tabs">
+      <button class="tab-btn active" id="tab-btn-exam" onclick="switchTab('exam')">회차별</button>
+      <button class="tab-btn" id="tab-btn-subject" onclick="switchTab('subject')">과목별</button>
+    </div>
+    <div id="tab-exam" class="tab-content active">
+      <div class="select-grid" id="exam-grid"></div>
+    </div>
+    <div id="tab-subject" class="tab-content">
+      <div class="select-grid" id="subject-grid"></div>
+    </div>
+  </div>
+
+  <-m 문제 풀기 화면 -->
+  <div id="screen-quiz" class="screen">
+    <div class="quiz-header">
+      <button class="back-btn" onclick="exitQuiz()">← 나가기</button>
+      <div class="quiz-info">
+        <span id="quiz-title">13회</span>
+        <span id="quiz-progress">1 / 30</span>
+      </div>
+      <div class="quiz-score" id="quiz-score">0점</div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <div class="quiz-body">
+      <div class="question-meta">
+        <span class="q-subject" id="q-subject"></span>
+        <span class="q-type" id="q-type"></span>
+      </div>
+      <div class="question-text" id="question-text"></div>
+      <div class="choices" id="choices"></div>
+      <div class="short-answer-area" id="short-answer-area" style="display:none">
+        <input type="text" id="short-answer-input" placeholder="답을 입력하세요" />
+        <button class="submit-btn" onclick="submitShortAnswer()">제출</button>
+      </div>
+      <div class="result-area" id="result-area" style="display:none">
+        <div class="result-badge" id="result-badge"></div>
+        <div class="explanation-box">
+          <div class="exp-title">📖 해설</div>
+          <div class="exp-text" id="exp-main"></div>
+          <div id="exp-point-box" class="exp-point-box" style="display:none">
+            <div class="exp-point-text" id="exp-point"></div>
+          </div>
+        </div>
+        <button class="next-btn" id="next-btn" onclick="nextQuestion()">다음 문제 →</button>
+      </div>
+    </div>
+  </div>
+
+  <-m 결과 화면 -->
+  <div id="screen-result" class="screen">
+    <div class="result-header">
+      <h2>🎉 풀이 완료!</h2>
+    </div>
+    <div class="result-summary" id="result-summary"></div>
+    <div class="result-actions">
+      <button class="action-btn primary" onclick="reviewWrong()">오답 복습</button>
+      <button class="action-btn" onclick="showScreen('screen-select')">다시 선택</button>
+      <button class="action-btn" onclick="showScreen('screen-home')">홈으로</button>
+    </div>
+  </div>
+
+  <-m 오답 노트 화면 -->
+  <div id="screen-wrong" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="showScreen('screen-home')">← 뒤로</button>
+      <h2>오답 노트</h2>
+      <button class="clear-btn" onclick="clearWrong()">초기화</button>
+    </div>
+    <div id="wrong-list"></div>
+  </div>
+
+  <-m 통계 화면 -->
+  <div id="screen-stats" class="screen">
+    <div class="screen-header">
+      <button class="back-btn" onclick="showScreen('screen-home')">← 뒤로</button>
+      <h2>학습 통계</h2>
+    </div>
+    <div id="stats-content"></div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

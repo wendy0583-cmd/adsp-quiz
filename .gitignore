@@ -1,0 +1,8 @@
+# Python 스크립트 (배포 불필요)
+*.py
+__pycache__/
+*.pyc
+
+# 임시 파일
+*.log
+.DS_Store
